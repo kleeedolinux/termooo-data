@@ -1,0 +1,1195 @@
+{
+  "analysis_metadata": {
+    "total_words_analyzed": 6026,
+    "language": "pt-BR",
+    "source": "IME-USP Dictionary",
+    "analysis_timestamp": "2025-09-02 21:52:41",
+    "total_analysis_time_seconds": 9.38,
+    "trio_search_time_seconds": 8.55
+  },
+  "system_info": {
+    "platform": "Windows-10-10.0.26100-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cpu_count": 12,
+    "cpu_physical_cores": 10,
+    "cpu_frequency_mhz": 1300.0,
+    "ram_gb": 15.730949401855469,
+    "ram_available_gb": 4.9800567626953125,
+    "python_version": "3.10.0",
+    "gpu_available": false,
+    "numba_available": false,
+    "process_priority": "HIGH"
+  },
+  "performance_metrics": {
+    "total_combinations_analyzed": 14654,
+    "total_calculations_performed": 6026,
+    "combinations_per_second": 1714.72,
+    "calculations_per_second": 642.74,
+    "average_time_per_combination_ms": 0.583,
+    "cpu_cores_used": 12,
+    "cpu_physical_cores": 10,
+    "cpu_utilization_target": "100%",
+    "gpu_acceleration": false,
+    "parallel_processing": true,
+    "optimization_level": "MAXIMUM",
+    "process_priority": "HIGH"
+  },
+  "detailed_statistics": {
+    "total_words": 6026,
+    "letter_statistics": {
+      "frequency_distribution": [
+        {
+          "letter": "a",
+          "frequency": 16.61
+        },
+        {
+          "letter": "o",
+          "frequency": 9.81
+        },
+        {
+          "letter": "e",
+          "frequency": 9.76
+        },
+        {
+          "letter": "i",
+          "frequency": 7.89
+        },
+        {
+          "letter": "r",
+          "frequency": 7.82
+        },
+        {
+          "letter": "s",
+          "frequency": 7.04
+        },
+        {
+          "letter": "m",
+          "frequency": 4.55
+        },
+        {
+          "letter": "u",
+          "frequency": 4.52
+        },
+        {
+          "letter": "c",
+          "frequency": 4.14
+        },
+        {
+          "letter": "t",
+          "frequency": 4.09
+        },
+        {
+          "letter": "l",
+          "frequency": 3.75
+        },
+        {
+          "letter": "n",
+          "frequency": 3.24
+        },
+        {
+          "letter": "d",
+          "frequency": 2.77
+        },
+        {
+          "letter": "p",
+          "frequency": 2.56
+        },
+        {
+          "letter": "g",
+          "frequency": 2.22
+        },
+        {
+          "letter": "v",
+          "frequency": 2.2
+        },
+        {
+          "letter": "b",
+          "frequency": 1.96
+        },
+        {
+          "letter": "f",
+          "frequency": 1.96
+        },
+        {
+          "letter": "h",
+          "frequency": 0.9
+        },
+        {
+          "letter": "j",
+          "frequency": 0.75
+        },
+        {
+          "letter": "z",
+          "frequency": 0.71
+        },
+        {
+          "letter": "x",
+          "frequency": 0.59
+        },
+        {
+          "letter": "q",
+          "frequency": 0.13
+        },
+        {
+          "letter": "k",
+          "frequency": 0.01
+        }
+      ],
+      "entropy": 4.021848504509126
+    },
+    "digram_statistics": {
+      "total_unique_digrams": 290,
+      "top_20_digrams": [
+        {
+          "digram": "ra",
+          "frequency": 2.27
+        },
+        {
+          "digram": "as",
+          "frequency": 2.24
+        },
+        {
+          "digram": "ar",
+          "frequency": 2.03
+        },
+        {
+          "digram": "ca",
+          "frequency": 1.91
+        },
+        {
+          "digram": "es",
+          "frequency": 1.7
+        },
+        {
+          "digram": "re",
+          "frequency": 1.66
+        },
+        {
+          "digram": "ta",
+          "frequency": 1.61
+        },
+        {
+          "digram": "am",
+          "frequency": 1.45
+        },
+        {
+          "digram": "em",
+          "frequency": 1.36
+        },
+        {
+          "digram": "ia",
+          "frequency": 1.31
+        },
+        {
+          "digram": "os",
+          "frequency": 1.29
+        },
+        {
+          "digram": "co",
+          "frequency": 1.28
+        },
+        {
+          "digram": "ei",
+          "frequency": 1.27
+        },
+        {
+          "digram": "ai",
+          "frequency": 1.24
+        },
+        {
+          "digram": "ro",
+          "frequency": 1.23
+        },
+        {
+          "digram": "te",
+          "frequency": 1.2
+        },
+        {
+          "digram": "to",
+          "frequency": 1.17
+        },
+        {
+          "digram": "er",
+          "frequency": 1.14
+        },
+        {
+          "digram": "or",
+          "frequency": 1.12
+        },
+        {
+          "digram": "al",
+          "frequency": 1.12
+        }
+      ]
+    },
+    "trigram_statistics": {
+      "total_unique_trigrams": 2184,
+      "top_20_trigrams": [
+        {
+          "trigram": "ara",
+          "frequency": 0.45
+        },
+        {
+          "trigram": "cas",
+          "frequency": 0.39
+        },
+        {
+          "trigram": "rem",
+          "frequency": 0.38
+        },
+        {
+          "trigram": "ras",
+          "frequency": 0.37
+        },
+        {
+          "trigram": "aca",
+          "frequency": 0.29
+        },
+        {
+          "trigram": "ira",
+          "frequency": 0.29
+        },
+        {
+          "trigram": "oca",
+          "frequency": 0.29
+        },
+        {
+          "trigram": "res",
+          "frequency": 0.28
+        },
+        {
+          "trigram": "ita",
+          "frequency": 0.27
+        },
+        {
+          "trigram": "sta",
+          "frequency": 0.27
+        },
+        {
+          "trigram": "ata",
+          "frequency": 0.26
+        },
+        {
+          "trigram": "rra",
+          "frequency": 0.25
+        },
+        {
+          "trigram": "cai",
+          "frequency": 0.25
+        },
+        {
+          "trigram": "les",
+          "frequency": 0.25
+        },
+        {
+          "trigram": "era",
+          "frequency": 0.24
+        },
+        {
+          "trigram": "tra",
+          "frequency": 0.24
+        },
+        {
+          "trigram": "ela",
+          "frequency": 0.24
+        },
+        {
+          "trigram": "rei",
+          "frequency": 0.24
+        },
+        {
+          "trigram": "las",
+          "frequency": 0.24
+        },
+        {
+          "trigram": "ora",
+          "frequency": 0.23
+        }
+      ]
+    },
+    "position_analysis": {
+      "position_0": {
+        "top_5_letters": [
+          {
+            "letter": "a",
+            "frequency": 11.27
+          },
+          {
+            "letter": "c",
+            "frequency": 10.11
+          },
+          {
+            "letter": "p",
+            "frequency": 7.65
+          },
+          {
+            "letter": "s",
+            "frequency": 6.89
+          },
+          {
+            "letter": "f",
+            "frequency": 6.6
+          }
+        ]
+      },
+      "position_1": {
+        "top_5_letters": [
+          {
+            "letter": "a",
+            "frequency": 18.95
+          },
+          {
+            "letter": "o",
+            "frequency": 16.35
+          },
+          {
+            "letter": "e",
+            "frequency": 15.65
+          },
+          {
+            "letter": "i",
+            "frequency": 11.55
+          },
+          {
+            "letter": "u",
+            "frequency": 10.09
+          }
+        ]
+      },
+      "position_2": {
+        "top_5_letters": [
+          {
+            "letter": "r",
+            "frequency": 12.28
+          },
+          {
+            "letter": "i",
+            "frequency": 9.51
+          },
+          {
+            "letter": "n",
+            "frequency": 8.68
+          },
+          {
+            "letter": "l",
+            "frequency": 7.38
+          },
+          {
+            "letter": "a",
+            "frequency": 6.59
+          }
+        ]
+      },
+      "position_3": {
+        "top_5_letters": [
+          {
+            "letter": "a",
+            "frequency": 19.8
+          },
+          {
+            "letter": "e",
+            "frequency": 13.79
+          },
+          {
+            "letter": "i",
+            "frequency": 8.55
+          },
+          {
+            "letter": "o",
+            "frequency": 8.51
+          },
+          {
+            "letter": "t",
+            "frequency": 7.55
+          }
+        ]
+      },
+      "position_4": {
+        "top_5_letters": [
+          {
+            "letter": "a",
+            "frequency": 26.44
+          },
+          {
+            "letter": "o",
+            "frequency": 18.15
+          },
+          {
+            "letter": "s",
+            "frequency": 18.15
+          },
+          {
+            "letter": "e",
+            "frequency": 10.31
+          },
+          {
+            "letter": "m",
+            "frequency": 7.93
+          }
+        ]
+      }
+    },
+    "syllable_patterns": {
+      "V": 3179,
+      "CV": 7436,
+      "CCV": 1979,
+      "CCVC": 206,
+      "CCCV": 40,
+      "VC": 250,
+      "CVCC": 5,
+      "CVC": 1538,
+      "VCC": 3,
+      "CCVCC": 3
+    },
+    "special_characters": null,
+    "pt_br_linguistic_patterns": {
+      "common_prefixes": [
+        "des",
+        "pre",
+        "con",
+        "com",
+        "sub",
+        "pro",
+        "per",
+        "tra"
+      ],
+      "common_suffixes": [
+        "ado",
+        "ido",
+        "ção",
+        "nte",
+        "vel",
+        "oso",
+        "eza",
+        "ura"
+      ],
+      "common_digrams": [
+        "ra",
+        "ar",
+        "es",
+        "er",
+        "as",
+        "os",
+        "ca",
+        "co",
+        "ta",
+        "te",
+        "ma",
+        "na",
+        "de",
+        "da"
+      ],
+      "common_trigrams": [
+        "ção",
+        "ado",
+        "nte",
+        "ent",
+        "est",
+        "tra",
+        "pre",
+        "con"
+      ],
+      "vowel_patterns": [
+        "ae",
+        "ai",
+        "ao",
+        "au",
+        "ea",
+        "ei",
+        "eo",
+        "eu",
+        "ia",
+        "ie",
+        "io",
+        "iu",
+        "oa",
+        "oe",
+        "oi",
+        "ou",
+        "ua",
+        "ue",
+        "ui"
+      ],
+      "consonant_clusters": [
+        "br",
+        "cr",
+        "dr",
+        "fr",
+        "gr",
+        "pr",
+        "tr",
+        "bl",
+        "cl",
+        "fl",
+        "gl",
+        "pl"
+      ],
+      "forbidden_patterns": [
+        "xx",
+        "yy",
+        "ww",
+        "kk",
+        "hh"
+      ]
+    }
+  },
+  "best_trios": [
+    {
+      "rank": 1,
+      "words": [
+        "marte",
+        "unido",
+        "clips"
+      ],
+      "combined_score": 56.54,
+      "coverage": 14,
+      "detailed_analysis": {
+        "vowels_covered": 5,
+        "consonants_covered": 9,
+        "coverage_percentage": 53.85,
+        "elimination_rate": 51.13,
+        "words_eliminated": 3081,
+        "partial_matches": 2714,
+        "partial_match_rate": 45.04,
+        "digrams_covered": 12,
+        "trigrams_covered": 9,
+        "syllable_patterns": {
+          "CV": 3,
+          "CCV": 1,
+          "V": 1,
+          "CCVCC": 1
+        },
+        "position_coverage": {
+          "position_0": 3,
+          "position_1": 3,
+          "position_2": 2,
+          "position_3": 3,
+          "position_4": 3
+        },
+        "linguistic_score": 8.12,
+        "letters_covered": [
+          "a",
+          "c",
+          "d",
+          "e",
+          "i",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "r",
+          "s",
+          "t",
+          "u"
+        ],
+        "letters_not_covered": [
+          "b",
+          "f",
+          "g",
+          "h",
+          "j",
+          "k",
+          "q",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z"
+        ],
+        "uncovered_frequency": 0.1145
+      }
+    },
+    {
+      "rank": 2,
+      "words": [
+        "terna",
+        "mijou",
+        "clips"
+      ],
+      "combined_score": 56.42,
+      "coverage": 14,
+      "detailed_analysis": {
+        "vowels_covered": 5,
+        "consonants_covered": 9,
+        "coverage_percentage": 53.85,
+        "elimination_rate": 43.51,
+        "words_eliminated": 2622,
+        "partial_matches": 3112,
+        "partial_match_rate": 51.64,
+        "digrams_covered": 12,
+        "trigrams_covered": 9,
+        "syllable_patterns": {
+          "CV": 3,
+          "CCV": 1,
+          "V": 1,
+          "CCVCC": 1
+        },
+        "position_coverage": {
+          "position_0": 3,
+          "position_1": 3,
+          "position_2": 3,
+          "position_3": 3,
+          "position_4": 3
+        },
+        "linguistic_score": 6.21,
+        "letters_covered": [
+          "a",
+          "c",
+          "e",
+          "i",
+          "j",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "r",
+          "s",
+          "t",
+          "u"
+        ],
+        "letters_not_covered": [
+          "b",
+          "d",
+          "f",
+          "g",
+          "h",
+          "k",
+          "q",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z"
+        ],
+        "uncovered_frequency": 0.1346
+      }
+    },
+    {
+      "rank": 3,
+      "words": [
+        "moera",
+        "fundi",
+        "clips"
+      ],
+      "combined_score": 55.51,
+      "coverage": 14,
+      "detailed_analysis": {
+        "vowels_covered": 5,
+        "consonants_covered": 9,
+        "coverage_percentage": 53.85,
+        "elimination_rate": 43.05,
+        "words_eliminated": 2594,
+        "partial_matches": 3149,
+        "partial_match_rate": 52.26,
+        "digrams_covered": 12,
+        "trigrams_covered": 9,
+        "syllable_patterns": {
+          "CV": 3,
+          "V": 1,
+          "CCV": 1,
+          "CCVCC": 1
+        },
+        "position_coverage": {
+          "position_0": 3,
+          "position_1": 3,
+          "position_2": 3,
+          "position_3": 3,
+          "position_4": 3
+        },
+        "linguistic_score": 7.75,
+        "letters_covered": [
+          "a",
+          "c",
+          "d",
+          "e",
+          "f",
+          "i",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "r",
+          "s",
+          "u"
+        ],
+        "letters_not_covered": [
+          "b",
+          "g",
+          "h",
+          "j",
+          "k",
+          "q",
+          "t",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z"
+        ],
+        "uncovered_frequency": 0.1358
+      }
+    },
+    {
+      "rank": 4,
+      "words": [
+        "nasço",
+        "ilude",
+        "marte"
+      ],
+      "combined_score": 48.85,
+      "coverage": 13,
+      "detailed_analysis": {
+        "vowels_covered": 5,
+        "consonants_covered": 8,
+        "coverage_percentage": 50.0,
+        "elimination_rate": 41.15,
+        "words_eliminated": 2480,
+        "partial_matches": 3247,
+        "partial_match_rate": 53.88,
+        "digrams_covered": 12,
+        "trigrams_covered": 9,
+        "syllable_patterns": {
+          "CV": 4,
+          "CCV": 2,
+          "V": 1
+        },
+        "position_coverage": {
+          "position_0": 3,
+          "position_1": 2,
+          "position_2": 3,
+          "position_3": 3,
+          "position_4": 2
+        },
+        "linguistic_score": 11.94,
+        "letters_covered": [
+          "a",
+          "c",
+          "d",
+          "e",
+          "i",
+          "l",
+          "m",
+          "n",
+          "o",
+          "r",
+          "s",
+          "t",
+          "u"
+        ],
+        "letters_not_covered": [
+          "b",
+          "f",
+          "g",
+          "h",
+          "j",
+          "k",
+          "p",
+          "q",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z"
+        ],
+        "uncovered_frequency": 0.1401
+      }
+    },
+    {
+      "rank": 5,
+      "words": [
+        "nasço",
+        "pulei",
+        "marte"
+      ],
+      "combined_score": 48.84,
+      "coverage": 13,
+      "detailed_analysis": {
+        "vowels_covered": 5,
+        "consonants_covered": 8,
+        "coverage_percentage": 50.0,
+        "elimination_rate": 41.11,
+        "words_eliminated": 2477,
+        "partial_matches": 3234,
+        "partial_match_rate": 53.67,
+        "digrams_covered": 12,
+        "trigrams_covered": 9,
+        "syllable_patterns": {
+          "CV": 4,
+          "CCV": 2,
+          "V": 1
+        },
+        "position_coverage": {
+          "position_0": 3,
+          "position_1": 2,
+          "position_2": 3,
+          "position_3": 3,
+          "position_4": 3
+        },
+        "linguistic_score": 13.1,
+        "letters_covered": [
+          "a",
+          "c",
+          "e",
+          "i",
+          "l",
+          "m",
+          "n",
+          "o",
+          "p",
+          "r",
+          "s",
+          "t",
+          "u"
+        ],
+        "letters_not_covered": [
+          "b",
+          "d",
+          "f",
+          "g",
+          "h",
+          "j",
+          "k",
+          "q",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z"
+        ],
+        "uncovered_frequency": 0.1422
+      }
+    },
+    {
+      "rank": 6,
+      "words": [
+        "nasço",
+        "ligue",
+        "marte"
+      ],
+      "combined_score": 48.82,
+      "coverage": 13,
+      "detailed_analysis": {
+        "vowels_covered": 5,
+        "consonants_covered": 8,
+        "coverage_percentage": 50.0,
+        "elimination_rate": 39.2,
+        "words_eliminated": 2362,
+        "partial_matches": 3364,
+        "partial_match_rate": 55.82,
+        "digrams_covered": 12,
+        "trigrams_covered": 9,
+        "syllable_patterns": {
+          "CV": 4,
+          "CCV": 2,
+          "V": 1
+        },
+        "position_coverage": {
+          "position_0": 3,
+          "position_1": 2,
+          "position_2": 3,
+          "position_3": 3,
+          "position_4": 2
+        },
+        "linguistic_score": 11.57,
+        "letters_covered": [
+          "a",
+          "c",
+          "e",
+          "g",
+          "i",
+          "l",
+          "m",
+          "n",
+          "o",
+          "r",
+          "s",
+          "t",
+          "u"
+        ],
+        "letters_not_covered": [
+          "b",
+          "d",
+          "f",
+          "h",
+          "j",
+          "k",
+          "p",
+          "q",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z"
+        ],
+        "uncovered_frequency": 0.1456
+      }
+    },
+    {
+      "rank": 7,
+      "words": [
+        "nasço",
+        "uivem",
+        "latir"
+      ],
+      "combined_score": 48.8,
+      "coverage": 13,
+      "detailed_analysis": {
+        "vowels_covered": 5,
+        "consonants_covered": 8,
+        "coverage_percentage": 50.0,
+        "elimination_rate": 39.45,
+        "words_eliminated": 2377,
+        "partial_matches": 3340,
+        "partial_match_rate": 55.43,
+        "digrams_covered": 12,
+        "trigrams_covered": 9,
+        "syllable_patterns": {
+          "CV": 2,
+          "CCV": 1,
+          "V": 2,
+          "CVC": 2
+        },
+        "position_coverage": {
+          "position_0": 3,
+          "position_1": 2,
+          "position_2": 3,
+          "position_3": 3,
+          "position_4": 3
+        },
+        "linguistic_score": 11.48,
+        "letters_covered": [
+          "a",
+          "c",
+          "e",
+          "i",
+          "l",
+          "m",
+          "n",
+          "o",
+          "r",
+          "s",
+          "t",
+          "u",
+          "v"
+        ],
+        "letters_not_covered": [
+          "b",
+          "d",
+          "f",
+          "g",
+          "h",
+          "j",
+          "k",
+          "p",
+          "q",
+          "w",
+          "x",
+          "y",
+          "z"
+        ],
+        "uncovered_frequency": 0.1458
+      }
+    },
+    {
+      "rank": 8,
+      "words": [
+        "masco",
+        "pediu",
+        "latir"
+      ],
+      "combined_score": 48.79,
+      "coverage": 13,
+      "detailed_analysis": {
+        "vowels_covered": 5,
+        "consonants_covered": 8,
+        "coverage_percentage": 50.0,
+        "elimination_rate": 41.7,
+        "words_eliminated": 2513,
+        "partial_matches": 3144,
+        "partial_match_rate": 52.17,
+        "digrams_covered": 12,
+        "trigrams_covered": 9,
+        "syllable_patterns": {
+          "CV": 4,
+          "CCV": 1,
+          "V": 1,
+          "CVC": 1
+        },
+        "position_coverage": {
+          "position_0": 3,
+          "position_1": 2,
+          "position_2": 3,
+          "position_3": 2,
+          "position_4": 3
+        },
+        "linguistic_score": 10.93,
+        "letters_covered": [
+          "a",
+          "c",
+          "d",
+          "e",
+          "i",
+          "l",
+          "m",
+          "o",
+          "p",
+          "r",
+          "s",
+          "t",
+          "u"
+        ],
+        "letters_not_covered": [
+          "b",
+          "f",
+          "g",
+          "h",
+          "j",
+          "k",
+          "n",
+          "q",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z"
+        ],
+        "uncovered_frequency": 0.1469
+      }
+    },
+    {
+      "rank": 9,
+      "words": [
+        "terna",
+        "filou",
+        "casem"
+      ],
+      "combined_score": 48.78,
+      "coverage": 13,
+      "detailed_analysis": {
+        "vowels_covered": 5,
+        "consonants_covered": 8,
+        "coverage_percentage": 50.0,
+        "elimination_rate": 38.58,
+        "words_eliminated": 2325,
+        "partial_matches": 3374,
+        "partial_match_rate": 55.99,
+        "digrams_covered": 12,
+        "trigrams_covered": 9,
+        "syllable_patterns": {
+          "CV": 4,
+          "CCV": 1,
+          "V": 1,
+          "CVC": 1
+        },
+        "position_coverage": {
+          "position_0": 3,
+          "position_1": 3,
+          "position_2": 3,
+          "position_3": 3,
+          "position_4": 3
+        },
+        "linguistic_score": 13.49,
+        "letters_covered": [
+          "a",
+          "c",
+          "e",
+          "f",
+          "i",
+          "l",
+          "m",
+          "n",
+          "o",
+          "r",
+          "s",
+          "t",
+          "u"
+        ],
+        "letters_not_covered": [
+          "b",
+          "d",
+          "g",
+          "h",
+          "j",
+          "k",
+          "p",
+          "q",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z"
+        ],
+        "uncovered_frequency": 0.1482
+      }
+    },
+    {
+      "rank": 10,
+      "words": [
+        "terna",
+        "bicou",
+        "elmos"
+      ],
+      "combined_score": 48.77,
+      "coverage": 13,
+      "detailed_analysis": {
+        "vowels_covered": 5,
+        "consonants_covered": 8,
+        "coverage_percentage": 50.0,
+        "elimination_rate": 38.75,
+        "words_eliminated": 2335,
+        "partial_matches": 3368,
+        "partial_match_rate": 55.89,
+        "digrams_covered": 12,
+        "trigrams_covered": 9,
+        "syllable_patterns": {
+          "CV": 3,
+          "CCV": 1,
+          "V": 2,
+          "CCVC": 1
+        },
+        "position_coverage": {
+          "position_0": 3,
+          "position_1": 3,
+          "position_2": 3,
+          "position_3": 2,
+          "position_4": 3
+        },
+        "linguistic_score": 10.01,
+        "letters_covered": [
+          "a",
+          "b",
+          "c",
+          "e",
+          "i",
+          "l",
+          "m",
+          "n",
+          "o",
+          "r",
+          "s",
+          "t",
+          "u"
+        ],
+        "letters_not_covered": [
+          "d",
+          "f",
+          "g",
+          "h",
+          "j",
+          "k",
+          "p",
+          "q",
+          "v",
+          "w",
+          "x",
+          "y",
+          "z"
+        ],
+        "uncovered_frequency": 0.1482
+      }
+    }
+  ]
+}
