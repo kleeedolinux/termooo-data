@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Term.ooo Optimizer - Análise Linguística Avançada por Klee</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            850: '#172033',
+                            900: '#0f172a',
+                            950: '#020617'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .gradient-dark { background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #020617 100%); }
+        .gradient-accent { background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%); }
+        .glass { backdrop-filter: blur(10px); background: rgba(30, 41, 59, 0.3); border: 1px solid rgba(148, 163, 184, 0.1); }
+        .glass-light { backdrop-filter: blur(10px); background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2); }
+        .animate-pulse-slow { animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-glow { animation: glow 2s ease-in-out infinite alternate; }
+        @keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(1deg); } }
+        @keyframes glow { from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); } to { box-shadow: 0 0 30px rgba(139, 92, 246, 0.7), 0 0 40px rgba(59, 130, 246, 0.3); } }
+        .tech-border { border-image: linear-gradient(45deg, #3b82f6, #8b5cf6, #ec4899) 1; }
+        .code-block { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+        .metric-card { background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%); }
+    </style>
+</head>
+<body class="bg-dark-950 text-gray-100 min-h-screen">
+    
+    <div x-data="termooApp()" x-init="loadData()" class="dark">
+        <!-- Seção Principal -->
+        <div class="gradient-dark relative overflow-hidden">
+            <!-- Grid animado de fundo -->
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%239CA3AF" fill-opacity="0.1"%3E%3Ccircle cx="30" cy="30" r="1"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-50"></div>
+            
+            <div class="relative container mx-auto px-6 py-20">
+                <div class="text-center">
+                    <!-- Ícone flutuante -->
+                    <div class="animate-float inline-block mb-8">
+                        <div class="glass rounded-2xl p-8 animate-glow">
+                            <svg class="w-20 h-20 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <h1 class="text-6xl font-bold mb-4 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                        Term.ooo Optimizer
+                    </h1>
+                    <p class="text-2xl mb-4 text-gray-300">Sistema Inteligente de Análise Linguística</p>
+                    <p class="text-lg text-blue-400 mb-12 font-mono">Desenvolvido por <span class="text-pink-400 font-bold">Klee</span> | Processamento Paralelo de Alta Performance</p>
+                    
+                    <!-- Métricas principais -->
+                    <div class="grid md:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                        <div class="glass rounded-xl p-6 hover:scale-105 transition-transform duration-300">
+                            <div class="text-3xl font-bold text-blue-400 font-mono" x-text="data?.analysis_metadata?.total_words_analyzed?.toLocaleString() || '...'"></div>
+                            <div class="text-gray-400 text-sm uppercase tracking-wider">Palavras Analisadas</div>
+                            <div class="text-xs text-gray-500 mt-1">Dicionário IME-USP</div>
+                        </div>
+                        <div class="glass rounded-xl p-6 hover:scale-105 transition-transform duration-300">
+                            <div class="text-3xl font-bold text-purple-400 font-mono" x-text="Math.round(data?.performance_metrics?.combinations_per_second) || '...'"></div>
+                            <div class="text-gray-400 text-sm uppercase tracking-wider">Combinações/seg</div>
+                            <div class="text-xs text-gray-500 mt-1">Velocidade de Processamento</div>
+                        </div>
+                        <div class="glass rounded-xl p-6 hover:scale-105 transition-transform duration-300">
+                            <div class="text-3xl font-bold text-pink-400 font-mono" x-text="data?.performance_metrics?.cpu_cores_used || '...'"></div>
+                            <div class="text-gray-400 text-sm uppercase tracking-wider">Núcleos CPU</div>
+                            <div class="text-xs text-gray-500 mt-1">Uso Máximo (100%)</div>
+                        </div>
+                        <div class="glass rounded-xl p-6 hover:scale-105 transition-transform duration-300">
+                            <div class="text-3xl font-bold text-green-400 font-mono" x-text="Math.round(data?.best_trios?.[0]?.detailed_analysis?.coverage_percentage || 0) + '%'"></div>
+                            <div class="text-gray-400 text-sm uppercase tracking-wider">Melhor Cobertura</div>
+                            <div class="text-xs text-gray-500 mt-1">Cobertura do Alfabeto</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu de Navegação -->
+        <div class="sticky top-0 bg-dark-900/95 backdrop-blur-md border-b border-gray-800 z-50">
+            <div class="container mx-auto px-6">
+                <nav class="flex space-x-1 py-4">
+                    <button @click="activeTab = 'overview'" :class="{'bg-blue-500/20 text-blue-400 border-blue-500/50': activeTab === 'overview'}" 
+                            class="px-4 py-2 rounded-lg font-mono text-sm border border-transparent hover:bg-gray-800 transition-all duration-200">
+                        Visão Geral
+                    </button>
+                    <button @click="activeTab = 'algorithm'" :class="{'bg-purple-500/20 text-purple-400 border-purple-500/50': activeTab === 'algorithm'}" 
+                            class="px-4 py-2 rounded-lg font-mono text-sm border border-transparent hover:bg-gray-800 transition-all duration-200">
+                        Como Funciona
+                    </button>
+                    <button @click="activeTab = 'trios'" :class="{'bg-pink-500/20 text-pink-400 border-pink-500/50': activeTab === 'trios'}" 
+                            class="px-4 py-2 rounded-lg font-mono text-sm border border-transparent hover:bg-gray-800 transition-all duration-200">
+                        Melhores Trios
+                    </button>
+                    <button @click="activeTab = 'statistics'" :class="{'bg-green-500/20 text-green-400 border-green-500/50': activeTab === 'statistics'}" 
+                            class="px-4 py-2 rounded-lg font-mono text-sm border border-transparent hover:bg-gray-800 transition-all duration-200">
+                        Estatísticas
+                    </button>
+                    <button @click="activeTab = 'performance'" :class="{'bg-orange-500/20 text-orange-400 border-orange-500/50': activeTab === 'performance'}" 
+                            class="px-4 py-2 rounded-lg font-mono text-sm border border-transparent hover:bg-gray-800 transition-all duration-200">
+                        Performance
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Seções de Conteúdo -->
+        <div class="container mx-auto px-6 py-12">
+
+            <!-- Seção Visão Geral -->
+            <div x-show="activeTab === 'overview'" class="space-y-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-100 mb-4">Resumo da Análise</h2>
+                    <p class="text-xl text-gray-400">Sistema inteligente que encontra as melhores palavras para jogos de 5 letras</p>
+                </div>
+
+                <!-- Estatísticas principais -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                    <div class="metric-card rounded-xl border border-gray-800 p-6 text-center">
+                        <div class="text-2xl font-bold text-blue-400 font-mono" x-text="data?.analysis_metadata?.total_words_analyzed?.toLocaleString()"></div>
+                        <div class="text-gray-400 text-sm">Total de Palavras</div>
+                        <div class="text-xs text-gray-600 mt-1">Palavras de 5 letras analisadas</div>
+                    </div>
+                    <div class="metric-card rounded-xl border border-gray-800 p-6 text-center">
+                        <div class="text-2xl font-bold text-purple-400 font-mono" x-text="data?.detailed_statistics?.digram_statistics?.total_unique_digrams"></div>
+                        <div class="text-gray-400 text-sm">Pares de Letras</div>
+                        <div class="text-xs text-gray-600 mt-1">Combinações de 2 letras únicas</div>
+                    </div>
+                    <div class="metric-card rounded-xl border border-gray-800 p-6 text-center">
+                        <div class="text-2xl font-bold text-pink-400 font-mono" x-text="data?.detailed_statistics?.trigram_statistics?.total_unique_trigrams?.toLocaleString()"></div>
+                        <div class="text-gray-400 text-sm">Grupos de Letras</div>
+                        <div class="text-xs text-gray-600 mt-1">Combinações de 3 letras únicas</div>
+                    </div>
+                    <div class="metric-card rounded-xl border border-gray-800 p-6 text-center">
+                        <div class="text-2xl font-bold text-green-400 font-mono" x-text="Math.round(data?.detailed_statistics?.letter_statistics?.entropy * 1000) / 1000"></div>
+                        <div class="text-gray-400 text-sm">Complexidade</div>
+                        <div class="text-xs text-gray-600 mt-1">Nível de informação (bits)</div>
+                    </div>
+                </div>
+
+                <!-- Resultado Ótimo -->
+                <div class="glass-light rounded-2xl p-8 mb-8 border border-blue-500/20">
+                    <h3 class="text-2xl font-bold mb-6 text-blue-400">🏆 Melhor Combinação Encontrada</h3>
+                    <div class="grid md:grid-cols-3 gap-6 mb-6">
+                        <template x-for="(word, index) in data?.best_trios?.[0]?.words || []" :key="index">
+                            <div class="code-block border border-gray-700 rounded-lg p-4 text-center">
+                                <div class="text-3xl font-bold font-mono text-white" x-text="word.toUpperCase()"></div>
+                                <div class="text-sm text-gray-400" x-text="'Palavra ' + (index + 1)"></div>
+                                <div class="text-xs text-blue-400 mt-2">
+                                    <span x-text="word.length + ' letras'"></span> | 
+                                    <span x-text="new Set(word).size + ' únicas'"></span>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-4 gap-4 text-center">
+                        <div class="bg-dark-800/50 rounded-lg p-4 border border-gray-700">
+                            <div class="text-xl font-bold text-blue-400 font-mono" x-text="data?.best_trios?.[0]?.coverage + '/26'"></div>
+                            <div class="text-gray-400 text-sm">Letras Cobertas</div>
+                            <div class="text-xs text-gray-600">Do alfabeto total</div>
+                        </div>
+                        <div class="bg-dark-800/50 rounded-lg p-4 border border-gray-700">
+                            <div class="text-xl font-bold text-purple-400 font-mono" x-text="Math.round(data?.best_trios?.[0]?.detailed_analysis?.elimination_rate) + '%'"></div>
+                            <div class="text-gray-400 text-sm">Taxa de Eliminação</div>
+                            <div class="text-xs text-gray-600">Palavras descartadas</div>
+                        </div>
+                        <div class="bg-dark-800/50 rounded-lg p-4 border border-gray-700">
+                            <div class="text-xl font-bold text-pink-400 font-mono" x-text="data?.best_trios?.[0]?.detailed_analysis?.words_eliminated?.toLocaleString()"></div>
+                            <div class="text-gray-400 text-sm">Palavras Eliminadas</div>
+                            <div class="text-xs text-gray-600">Número absoluto</div>
+                        </div>
+                        <div class="bg-dark-800/50 rounded-lg p-4 border border-gray-700">
+                            <div class="text-xl font-bold text-green-400 font-mono" x-text="Math.round(data?.best_trios?.[0]?.combined_score)"></div>
+                            <div class="text-gray-400 text-sm">Pontuação Final</div>
+                            <div class="text-xs text-gray-600">Score do algoritmo</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notas Explicativas -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="glass rounded-xl p-6 border border-gray-800">
+                        <h3 class="text-lg font-bold text-green-400 mb-4">💡 Como Funciona</h3>
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li class="flex items-start space-x-2">
+                                <span class="text-green-400">•</span>
+                                <span>O sistema usa todos os núcleos do processador para analisar milhares de combinações simultaneamente</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-green-400">•</span>
+                                <span>Analisa a frequência de cada letra no português brasileiro para encontrar as mais úteis</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-green-400">•</span>
+                                <span>Calcula a quantidade de informação que cada palavra pode fornecer sobre outras palavras</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-green-400">•</span>
+                                <span>Usa técnicas de otimização para processar rapidamente grandes volumes de dados</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="glass rounded-xl p-6 border border-gray-800">
+                        <h3 class="text-lg font-bold text-orange-400 mb-4">🚀 Vantagens do Sistema</h3>
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li class="flex items-start space-x-2">
+                                <span class="text-orange-400">•</span>
+                                <span>Processamento ultra-rápido usando operações matemáticas avançadas</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-orange-400">•</span>
+                                <span>Organização inteligente dos dados para acelerar os cálculos</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-orange-400">•</span>
+                                <span>Sistema de memória otimizado para não desperdiçar recursos do computador</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-orange-400">•</span>
+                                <span>Prioridade máxima no processamento para usar 100% da capacidade disponível</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        <!-- Seção Como Funciona (Algoritmo) -->
+        <div x-show="activeTab === 'algorithm'" class="space-y-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-100 mb-4">Metodologia de Otimização e Geração de Dados</h2>
+                <p class="text-xl text-gray-400">Uma análise do pipeline computacional, do modelo matemático à execução em hardware.</p>
+            </div>
+
+            <!-- STAGE 1: Data Ingestion & Pre-processing -->
+            <div class="glass rounded-xl p-8 border border-gray-800">
+                <h3 class="text-xl font-bold mb-4 text-blue-400 font-mono">Estágio 1: Ingestão, Normalização e Vetorização de Dados</h3>
+                <p class="text-gray-300 mb-4 text-sm">
+                    O ponto de partida é o dicionário bruto do IME-USP. O primeiro desafio é transformar essa lista de texto em uma estrutura de dados otimizada para computação numérica massiva.
+                </p>
+                <ol class="list-decimal list-inside space-y-3 text-sm text-gray-300">
+                    <li>
+                        <strong>Filtragem e Limpeza:</strong> O dataset é filtrado para conter exclusivamente palavras de 5 caracteres. Cada palavra passa por uma normalização Unicode <code class="font-mono text-white">NFD (Normalization Form D)</code>. Isso decompõe caracteres acentuados em seus componentes base (e.g., 'á' -> 'a' + '´'), permitindo a remoção segura de diacríticos sem perda de informação do caractere fundamental. O resultado é um léxico limpo e padronizado.
+                    </li>
+                    <li>
+                        <strong>Vetorização de Alta Performance:</strong> As palavras (strings) são convertidas em uma matriz <code class="font-mono text-white">NumPy</code> de tipo <code class="font-mono text-white">np.int8</code>, onde cada caractere é mapeado para um inteiro (e.g., 'a' -> 0, 'b' -> 1, ...). Essa transformação é a otimização mais crítica do pipeline. Ela move os dados do heap do Python para um bloco de memória contíguo, permitindo:
+                        <ul class="list-disc list-inside mt-2 pl-4 text-gray-400">
+                            <li><strong>Operações Vetorizadas (SIMD):</strong> Cálculos sobre a matriz inteira podem ser executados por meio de instruções de CPU únicas, em vez de loops Python interpretados, gerando ganhos de performance de ordens de magnitude.</li>
+                            <li><strong>Compatibilidade com GPU:</strong> A matriz NumPy pode ser transferida diretamente para a memória da GPU (<code class="font-mono text-white">cupy.asarray</code>) com sobrecarga mínima, habilitando a aceleração por hardware.</li>
+                            <li><strong>Localidade de Cache:</strong> A memória contígua garante que os dados sejam carregados nos caches L1/L2/L3 da CPU de forma eficiente, minimizando a latência de acesso à RAM.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- STAGE 2: Statistical Modeling -->
+            <div class="glass rounded-xl p-8 border border-gray-800">
+                <h3 class="text-xl font-bold mb-4 text-purple-400 font-mono">Estágio 2: Modelagem Estatística e Extração de Features</h3>
+                <p class="text-gray-300 mb-4 text-sm">
+                    Com os dados vetorizados, construímos um modelo estatístico da língua portuguesa para quantificar a "utilidade" de cada palavra. Isso é feito através da extração de features, que alimentam a função de pontuação.
+                </p>
+                <ul class="space-y-4 text-sm text-gray-300">
+                    <li>
+                        <div><strong class="text-white">Distribuição de Probabilidade de N-gramas:</strong> Calculamos a probabilidade <code class="font-mono text-white">P(c)</code> para cada letra (unigrama), <code class="font-mono text-white">P(d)</code> para cada par de letras (digrama), e assim por diante. Estes não são meras contagens, mas sim distribuições de probabilidade que formam a base para avaliar a relevância estatística. Esses cálculos caros são memoizados via <code class="font-mono text-yellow-400">@lru_cache</code> para garantir que sejam executados apenas uma vez.</div>
+                    </li>
+                    <li>
+                        <div><strong class="text-white">A Função de Pontuação Heurística (<code class="font-mono">S(w)</code>):</strong> Esta é a equação central que traduz o modelo estatístico em um valor numérico para cada palavra.</div>
+                        <div class="code-block border border-gray-700 rounded-lg p-4 text-sm my-2">
+                            <pre class="font-mono text-cyan-400">S(w) = α|U(w)| - β(5-|U(w)|) + γΣ P(cᵢ) + δΣ P(cᵢ, pᵢ) + εH(w)</pre>
+                        </div>
+                        <div>O design desta função é um trade-off entre várias propriedades desejáveis: <code class="font-mono text-white">α</code> e <code class="font-mono text-white">β</code> equilibram a necessidade de diversidade de letras contra a penalidade de repetição. <code class="font-mono text-white">γ</code> e <code class="font-mono text-white">δ</code> incorporam a estrutura estatística do idioma, favorecendo palavras com letras comuns em posições comuns. O componente <code class="font-mono text-white">εH(w)</code>, a Entropia de Shannon, é o mais sofisticado: ele mede a capacidade de uma palavra em <strong class="text-white">particionar o espaço de soluções</strong>. Uma palavra de alta entropia, independentemente do resultado (verde/amarelo/preto), reduz drasticamente o número de palavras candidatas restantes, maximizando o ganho de informação por tentativa.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- STAGE 3: Combinatorial Optimization -->
+            <div class="glass rounded-xl p-8 border border-gray-800">
+                <h3 class="text-xl font-bold mb-4 text-green-400 font-mono">Estágio 3: Otimização Combinatória e Busca Heurística Paralela</h3>
+                <p class="text-gray-300 mb-4 text-sm">
+                    Encontrar o trio ótimo é um problema NP-difícil, com um espaço de busca de <code class="font-mono text-white">~6000³</code> combinações. A força bruta é inviável. A solução é um algoritmo de busca heurística com poda, massivamente paralelizado.
+                </p>
+                <ol class="list-decimal list-inside space-y-3 text-sm text-gray-300">
+                    <li><strong>Paralelização e Particionamento:</strong> O problema é dividido. A pontuação inicial de todas as 6.026 palavras é calculada em paralelo usando <code class="font-mono text-yellow-400">ProcessPoolExecutor</code>. Cada processo recebe um "chunk" de palavras, opera de forma independente, e retorna seus resultados. Isso garante uma escalabilidade quase linear com o número de núcleos de CPU.</li>
+                    <li><strong>Poda Heurística do Espaço de Busca:</strong> Em vez de testar todos os trios, o algoritmo seleciona apenas um subconjunto de elite (<code class="font-mono text-white">top_n=40</code>) das palavras com maior pontuação <code class="font-mono text-white">S(w)</code> como candidatos para a primeira palavra do trio. Isso reduz drasticamente a complexidade computacional, focando a busca nas regiões mais promissoras do espaço de soluções.</li>
+                    <li><strong>Busca por Complementaridade:</strong> Para cada palavra inicial <code class="font-mono text-white">W1</code>, o algoritmo não busca simplesmente a segunda melhor palavra, mas sim a palavra <code class="font-mono text-white">W2</code> que melhor <strong class="text-white">complementa</strong> <code class="font-mono text-white">W1</code>. A complementaridade é definida como a maximização de novas letras de alta probabilidade, com penalidade para sobreposição. O processo se repete para encontrar <code class="font-mono text-white">W3</code>.</li>
+                    <li><strong>Refinamento e Pós-processamento:</strong> Os trios resultantes são pontuados com base em uma combinação de seus scores individuais e um bônus exponencial para cobertura de letras. Trios que são funcionalmente duplicados (e.g., "CARRO", "CORRA" vs "CORAR", "CARRO") são eliminados por meio da criação de uma assinatura normalizada (letras ordenadas) para cada trio.</li>
+                </ol>
+            </div>
+
+            <!-- STAGE 4: High-Performance Computing -->
+            <div class="glass rounded-xl p-8 border border-gray-800">
+                <h3 class="text-xl font-bold mb-4 text-orange-400 font-mono">Estágio 4: Otimizações de Execução em Nível de Sistema (HPC)</h3>
+                <p class="text-gray-300 mb-4 text-sm">
+                    Para garantir que a busca, mesmo que heurística, termine em tempo razoável, são aplicadas otimizações de baixo nível que extraem a performance máxima do hardware.
+                </p>
+                <ul class="space-y-4 text-sm text-gray-300">
+                    <li><strong class="text-white">Controle de Processo e Afinidade de CPU:</strong> O processo Python recebe prioridade <code class="font-mono text-yellow-400">HIGH_PRIORITY_CLASS</code> (no Windows) ou um valor `nice` baixo (no Linux), instruindo o escalonador do SO a alocar mais tempo de CPU para ele. A afinidade de CPU (<code class="font-mono text-yellow-400">p.cpu_affinity()</code>) "prende" os processos de trabalho a núcleos de CPU específicos. Isso previne a migração de processos entre núcleos, o que invalidaria o cache da CPU e causaria uma queda de performance massiva (cache thrashing).</li>
+                    <li><strong class="text-white">Suspensão do Garbage Collector:</strong> Durante os loops computacionais, o coletor de lixo do Python é desabilitado (<code class="font-mono text-yellow-400">gc.disable()</code>). Isso previne pausas "stop-the-world" imprevisíveis, que poderiam interromper o processamento em momentos críticos, garantindo uma taxa de cálculo mais estável e previsível (menor jitter). A memória é liberada manualmente ou quando o GC é reativado.</li>
+                </ul>
+                <p class="text-gray-200 mt-6 text-sm">
+                    <strong>Conclusão:</strong> Os dados e resultados apresentados não são simplesmente "encontrados", mas sim o produto final de um pipeline de computação rigoroso. Este pipeline transforma um problema linguístico em um modelo matemático, resolve-o com um algoritmo de otimização heurística e o torna computacionalmente tratável através de técnicas agressivas de paralelização e otimização de sistema, resultando em uma análise exaustiva e de alta confiança.
+                </p>
+            </div>
+        </div>
+
+            <!-- Seção Melhores Trios -->
+            <div x-show="activeTab === 'trios'" class="space-y-8">
+                <h2 class="text-4xl font-bold text-center mb-8">🏆 Top 10 Melhores Combinações</h2>
+                
+                <div class="space-y-6">
+                    <template x-for="(trio, index) in data?.best_trios || []" :key="index">
+                        <div class="glass rounded-xl p-6 border border-gray-800 hover:border-gray-700 transition-all duration-300">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center space-x-4">
+                                    <div class="gradient-accent text-white rounded-lg w-12 h-12 flex items-center justify-center font-bold font-mono" x-text="'#' + trio.rank.toString().padStart(2, '0')"></div>
+                                    <div class="flex space-x-3">
+                                        <template x-for="(word, wordIndex) in trio.words" :key="word">
+                                            <div class="code-block border border-gray-700 px-4 py-2 rounded-lg">
+                                                <span class="font-mono font-bold text-lg text-white" x-text="word.toUpperCase()"></span>
+                                                <div class="text-xs text-gray-500 mt-1" x-text="'palavra ' + (wordIndex + 1)"></div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-2xl font-bold text-blue-400 font-mono" x-text="Math.round(trio.combined_score * 100) / 100"></div>
+                                    <div class="text-sm text-gray-500">pontuação</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Métricas técnicas -->
+                            <div class="grid md:grid-cols-6 gap-4 mb-6">
+                                <div class="metric-card rounded-lg p-3 text-center border border-gray-800">
+                                    <div class="text-lg font-bold text-blue-400 font-mono" x-text="trio.coverage + '/26'"></div>
+                                    <div class="text-xs text-gray-400">cobertura</div>
+                                </div>
+                                <div class="metric-card rounded-lg p-3 text-center border border-gray-800">
+                                    <div class="text-lg font-bold text-purple-400 font-mono" x-text="trio.detailed_analysis.vowels_covered + '/5'"></div>
+                                    <div class="text-xs text-gray-400">vogais</div>
+                                </div>
+                                <div class="metric-card rounded-lg p-3 text-center border border-gray-800">
+                                    <div class="text-lg font-bold text-pink-400 font-mono" x-text="Math.round(trio.detailed_analysis.elimination_rate) + '%'"></div>
+                                    <div class="text-xs text-gray-400">eliminação</div>
+                                </div>
+                                <div class="metric-card rounded-lg p-3 text-center border border-gray-800">
+                                    <div class="text-lg font-bold text-green-400 font-mono" x-text="trio.detailed_analysis.digrams_covered"></div>
+                                    <div class="text-xs text-gray-400">pares</div>
+                                </div>
+                                <div class="metric-card rounded-lg p-3 text-center border border-gray-800">
+                                    <div class="text-lg font-bold text-orange-400 font-mono" x-text="trio.detailed_analysis.trigrams_covered"></div>
+                                    <div class="text-xs text-gray-400">grupos</div>
+                                </div>
+                                <div class="metric-card rounded-lg p-3 text-center border border-gray-800">
+                                    <div class="text-lg font-bold text-red-400 font-mono" x-text="Math.round(trio.detailed_analysis.linguistic_score)"></div>
+                                    <div class="text-xs text-gray-400">linguístico</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Análise de caracteres -->
+                            <div class="space-y-3">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-sm text-green-400">letras cobertas:</span>
+                                    <template x-for="letter in trio.detailed_analysis.letters_covered" :key="letter">
+                                        <span class="bg-green-500/20 text-green-400 px-2 py-1 rounded text-xs font-mono border border-green-500/30" x-text="letter"></span>
+                                    </template>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-sm text-red-400">letras faltantes:</span>
+                                    <template x-for="letter in trio.detailed_analysis.letters_not_covered" :key="letter">
+                                        <span class="bg-red-500/20 text-red-400 px-2 py-1 rounded text-xs font-mono border border-red-500/30" x-text="letter"></span>
+                                    </template>
+                                </div>
+                                <div class="text-sm text-gray-400">
+                                    <span class="text-yellow-400">frequência não coberta:</span> 
+                                    <span x-text="Math.round(trio.detailed_analysis.uncovered_frequency * 10000) / 100 + '%'"></span>
+                                    <span class="ml-4 text-cyan-400">palavras eliminadas:</span> 
+                                    <span x-text="trio.detailed_analysis.words_eliminated.toLocaleString()"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Seção Estatísticas -->
+            <div x-show="activeTab === 'statistics'" class="space-y-8">
+                <h2 class="text-4xl font-bold text-center mb-8">📊 Estatísticas do Banco de Palavras</h2>
+                
+                <!-- Gráfico de Distribuição de Caracteres -->
+                <div class="glass rounded-xl p-6 border border-gray-800">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-400">Frequência das Letras</h3>
+                    <p class="text-gray-400 text-sm mb-4">Mostra quais letras aparecem mais vezes nas palavras de 5 letras do português</p>
+                    <canvas id="letterChart" width="400" height="200" class="bg-dark-900 rounded"></canvas>
+                </div>
+
+                <!-- Análise de N-gramas -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="glass rounded-xl p-6 border border-gray-800">
+                        <h3 class="text-xl font-bold mb-4 text-purple-400">Top 20 Pares de Letras Mais Comuns</h3>
+                        <p class="text-gray-400 text-xs mb-4">Combinações de 2 letras que mais aparecem juntas nas palavras</p>
+                        <div class="grid grid-cols-4 gap-2">
+                            <template x-for="digram in data?.detailed_statistics?.digram_statistics?.top_20_digrams || []" :key="digram.digram">
+                                <div class="code-block border border-gray-700 rounded p-2 text-center">
+                                    <div class="font-mono font-bold text-purple-400" x-text="digram.digram"></div>
+                                    <div class="text-xs text-gray-400" x-text="digram.frequency + '%'"></div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    
+                    <div class="glass rounded-xl p-6 border border-gray-800">
+                        <h3 class="text-xl font-bold mb-4 text-pink-400">Top 20 Grupos de 3 Letras</h3>
+                        <p class="text-gray-400 text-xs mb-4">Sequências de 3 letras mais frequentes nas palavras</p>
+                        <div class="grid grid-cols-4 gap-2">
+                            <template x-for="trigram in data?.detailed_statistics?.trigram_statistics?.top_20_trigrams.slice(0,16) || []" :key="trigram.trigram">
+                                <div class="code-block border border-gray-700 rounded p-2 text-center">
+                                    <div class="font-mono font-bold text-pink-400" x-text="trigram.trigram"></div>
+                                    <div class="text-xs text-gray-400" x-text="trigram.frequency + '%'"></div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Análise Posicional -->
+                <div class="glass rounded-xl p-6 border border-gray-800">
+                    <h3 class="text-xl font-bold mb-4 text-green-400">Letras por Posição na Palavra</h3>
+                    <p class="text-gray-400 text-sm mb-6">Mostra quais letras aparecem mais em cada posição (1ª, 2ª, 3ª, 4ª, 5ª letra)</p>
+                    <div class="grid md:grid-cols-5 gap-4">
+                        <template x-for="i in 5" :key="i">
+                            <div class="code-block rounded-lg p-4 border border-gray-700">
+                                <h4 class="font-bold text-lg mb-3 text-green-400" x-text="i + 'ª posição'"></h4>
+                                <div class="space-y-2">
+                                    <template x-for="(letter, index) in data?.detailed_statistics?.position_analysis?.[`position_${i-1}`]?.top_5_letters || []" :key="letter.letter">
+                                        <div class="flex justify-between items-center bg-dark-900 rounded p-2">
+                                            <span class="font-mono font-bold text-white" x-text="letter.letter.toUpperCase()"></span>
+                                            <span class="text-xs text-green-400" x-text="letter.frequency + '%'"></span>
+                                            <div class="w-16 bg-gray-800 rounded-full h-1">
+                                                <div class="bg-green-400 h-1 rounded-full" :style="'width: ' + (letter.frequency * 4) + '%'"></div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Análise de Padrões Silábicos -->
+                <div class="glass rounded-xl p-6 border border-gray-800">
+                    <h3 class="text-xl font-bold mb-4 text-orange-400">Estrutura das Palavras</h3>
+                    <p class="text-gray-400 text-sm mb-6">Padrões de consoantes (C) e vogais (V) que formam as palavras</p>
+                    <div class="grid md:grid-cols-5 gap-4">
+                        <template x-for="[pattern, count] in Object.entries(data?.detailed_statistics?.syllable_patterns || {})" :key="pattern">
+                            <div class="code-block rounded-lg p-4 text-center border border-gray-700">
+                                <div class="font-mono font-bold text-orange-400 text-lg" x-text="pattern"></div>
+                                <div class="text-2xl font-bold text-white" x-text="count.toLocaleString()"></div>
+                                <div class="text-xs text-gray-400">ocorrências</div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção Performance -->
+            <div x-show="activeTab === 'performance'" class="space-y-8">
+                <h2 class="text-4xl font-bold text-center mb-8">⚡ Performance do Sistema</h2>
+                
+                <!-- Métricas de Performance -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="gradient-accent text-white rounded-xl p-6 animate-glow">
+                        <h3 class="text-lg font-semibold mb-2">tempo_execução</h3>
+                        <div class="text-3xl font-bold font-mono" x-text="data?.analysis_metadata?.total_analysis_time_seconds + 's'"></div>
+                        <p class="text-sm opacity-80">Tempo total de computação</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-600 to-teal-600 text-white rounded-xl p-6">
+                        <h3 class="text-lg font-semibold mb-2">velocidade</h3>
+                        <div class="text-3xl font-bold font-mono" x-text="Math.round(data?.performance_metrics?.combinations_per_second)"></div>
+                        <p class="text-sm opacity-80">Combinações por segundo</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-600 to-pink-600 text-white rounded-xl p-6">
+                        <h3 class="text-lg font-semibold mb-2">processadores</h3>
+                        <div class="text-3xl font-bold font-mono" x-text="data?.performance_metrics?.cpu_cores_used"></div>
+                        <p class="text-sm opacity-80">Utilização máxima da CPU</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-orange-600 to-red-600 text-white rounded-xl p-6">
+                        <h3 class="text-lg font-semibold mb-2">operações</h3>
+                        <div class="text-3xl font-bold font-mono" x-text="data?.performance_metrics?.total_combinations_analyzed?.toLocaleString()"></div>
+                        <p class="text-sm opacity-80">Total executado</p>
+                    </div>
+                </div>
+
+                <!-- Configuração do Hardware -->
+                <div class="glass rounded-xl p-6 border border-gray-800">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-400">Configuração do Hardware</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-4">
+                            <div class="code-block rounded-lg p-4 border border-gray-700">
+                                <div class="text-sm text-gray-400">Processador</div>
+                                <div class="text-white text-lg" x-text="data?.system_info?.processor"></div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="code-block rounded-lg p-3 text-center border border-gray-700">
+                                    <div class="text-xl font-bold text-blue-400 font-mono" x-text="data?.system_info?.cpu_physical_cores"></div>
+                                    <div class="text-xs text-gray-400">Núcleos Físicos</div>
+                                </div>
+                                <div class="code-block rounded-lg p-3 text-center border border-gray-700">
+                                    <div class="text-xl font-bold text-purple-400 font-mono" x-text="data?.system_info?.cpu_count"></div>
+                                    <div class="text-xs text-gray-400">Núcleos Lógicos</div>
+                                </div>
+                                <div class="code-block rounded-lg p-3 text-center border border-gray-700">
+                                    <div class="text-xl font-bold text-pink-400 font-mono" x-text="Math.round(data?.system_info?.cpu_frequency_mhz)"></div>
+                                    <div class="text-xs text-gray-400">MHz</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="code-block rounded-lg p-4 border border-gray-700">
+                                <div class="text-sm text-gray-400">Configuração de Memória</div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-white">RAM Total:</span>
+                                    <span class="text-green-400" x-text="Math.round(data?.system_info?.ram_gb) + ' GB'"></span>
+                                </div>
+                                <div class="flex justify-between items-center mt-2">
+                                    <span class="text-white">Disponível:</span>
+                                    <span class="text-blue-400" x-text="Math.round(data?.system_info?.ram_available_gb) + ' GB'"></span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="code-block rounded-lg p-3 text-center border border-gray-700">
+                                    <div class="text-lg font-bold text-green-400" x-text="data?.system_info?.python_version"></div>
+                                    <div class="text-xs text-gray-400">Versão Python</div>
+                                </div>
+                                <div class="code-block rounded-lg p-3 text-center border border-gray-700">
+                                    <div class="text-lg font-bold text-orange-400" x-text="data?.system_info?.process_priority"></div>
+                                    <div class="text-xs text-gray-400">Prioridade</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Análise de Eficiência -->
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="glass rounded-xl p-6 border border-gray-800">
+                        <h3 class="text-lg font-bold text-purple-400 mb-4">Eficiência por Núcleo</h3>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-purple-400 mb-2 font-mono" x-text="Math.round(data?.performance_metrics?.combinations_per_second / data?.performance_metrics?.cpu_cores_used)"></div>
+                            <p class="text-gray-400 text-sm">Operações/seg/núcleo</p>
+                        </div>
+                    </div>
+                    
+                    <div class="glass rounded-xl p-6 border border-gray-800">
+                        <h3 class="text-lg font-bold text-green-400 mb-4">Uso de Memória</h3>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-green-400 mb-2 font-mono" x-text="Math.round((data?.system_info?.ram_gb - data?.system_info?.ram_available_gb) * 100) / 100"></div>
+                            <p class="text-gray-400 text-sm">GB consumidos</p>
+                        </div>
+                    </div>
+                    
+                    <div class="glass rounded-xl p-6 border border-gray-800">
+                        <h3 class="text-lg font-bold text-orange-400 mb-4">Latência</h3>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-orange-400 mb-2 font-mono" x-text="data?.performance_metrics?.average_time_per_combination_ms"></div>
+                            <p class="text-gray-400 text-sm">ms/combinação</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notas Técnicas -->
+                <div class="glass rounded-xl p-6 border border-gray-800">
+                    <h3 class="text-xl font-bold text-red-400 mb-4">Detalhes Técnicos da Implementação</h3>
+                    <div class="grid md:grid-cols-2 gap-6 text-sm">
+                        <div>
+                            <h4 class="font-semibold text-blue-400 mb-3">Estratégia de Paralelização</h4>
+                            <ul class="space-y-1 text-gray-300">
+                                <li>• Uso de múltiplos processos com método spawn</li>
+                                <li>• Fixação de CPU para melhorar o cache</li>
+                                <li>• Cálculo inteligente do tamanho dos lotes</li>
+                                <li>• Processamento assíncrono das tarefas</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-purple-400 mb-3">Otimização de Memória</h4>
+                            <ul class="space-y-1 text-gray-300">
+                                <li>• Coleta de lixo desabilitada durante computação</li>
+                                <li>• Cache LRU para consultas de frequência</li>
+                                <li>• Operações vetorizadas com NumPy</li>
+                                <li>• Seleção eficiente de estruturas de dados</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Rodapé -->
+        <footer class="bg-dark-950 border-t border-gray-800 py-12">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <div class="gradient-accent bg-clip-text text-transparent text-3xl font-bold mb-4">Term.ooo Optimizer</div>
+                    <p class="text-gray-400 mb-4">Sistema Inteligente de Análise Linguística</p>
+                    <p class="text-blue-400">Desenvolvido por <span class="text-pink-400 font-bold">Klee</span> | Computação de Alta Performance</p>
+                    <div class="mt-8 pt-8 border-t border-gray-800 text-center">
+                        <div class="code-block inline-block rounded px-4 py-2 border border-gray-700">
+                            <span class="text-green-400 text-sm">última análise: </span>
+                            <span class="text-gray-400 text-sm" x-text="data?.analysis_metadata?.analysis_timestamp"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function termooApp() {
+            return {
+                activeTab: 'overview',
+                data: null,
+                loading: true,
+
+                async loadData() {
+                    try {
+                        const response = await fetch('https://raw.githubusercontent.com/kleeedolinux/termooo-data/refs/heads/main/termoo_analysis.json');
+                        this.data = await response.json();
+                        this.loading = false;
+                        
+                        // Initialize charts after data loads
+                        this.$nextTick(() => {
+                            this.initLetterChart();
+                        });
+                    } catch (error) {
+                        console.error('Error loading data:', error);
+                        this.loading = false;
+                    }
+                },
+
+                initLetterChart() {
+                    const ctx = document.getElementById('letterChart');
+                    if (!ctx || !this.data) return;
+
+                    const letterData = this.data.detailed_statistics.letter_statistics.frequency_distribution;
+                    
+                    new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: letterData.map(item => item.letter.toUpperCase()),
+                            datasets: [{
+                                label: 'Frequência (%)',
+                                data: letterData.map(item => item.frequency),
+                                backgroundColor: letterData.map((_, i) => 
+                                    `hsl(${240 + (i * 10)}, 70%, 60%)`
+                                ),
+                                borderColor: letterData.map((_, i) => 
+                                    `hsl(${240 + (i * 10)}, 70%, 70%)`
+                                ),
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    display: false
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    title: {
+                                        display: true,
+                                        text: 'Frequência (%)',
+                                        color: '#9CA3AF'
+                                    },
+                                    ticks: {
+                                        color: '#6B7280'
+                                    },
+                                    grid: {
+                                        color: '#374151'
+                                    }
+                                },
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: 'Letras',
+                                        color: '#9CA3AF'
+                                    },
+                                    ticks: {
+                                        color: '#6B7280',
+                                        font: {
+                                            family: 'JetBrains Mono'
+                                        }
+                                    },
+                                    grid: {
+                                        color: '#374151'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
